@@ -32,6 +32,12 @@ dependencies {
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 	testAnnotationProcessor 'org.projectlombok:lombok'
     implementation 'org.apache.kafka:kafka-clients'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+    // Source: https://mvnrepository.com/artifact/org.hibernate.orm/hibernate-spatial
+    implementation("org.hibernate.orm:hibernate-spatial:7.4.17.Final")
+    // Source: https://mvnrepository.com/artifact/jakarta.validation/jakarta.validation-api
+    implementation("jakarta.validation:jakarta.validation-api:3.1.1")
 }
 
 tasks.named('test') {
