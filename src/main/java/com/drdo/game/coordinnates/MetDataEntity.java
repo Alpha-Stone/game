@@ -38,16 +38,16 @@ public class MetDataEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "gen")
     @SequenceGenerator(name = "gen", sequenceName = "metData_gen", allocationSize = 1)
-    private Long id;
+    private Integer id;
 
     @Column(name = "game_id", nullable = false)
-    private Long gameId;
+    private Integer gameId;
 
     @Column(name = "platform_id", nullable = false)
-    private Long platformId;
+    private Integer platformId;
 
     @Column(name = "force_id", nullable = false)
-    private Long forceId;
+    private Integer forceId;
 
     @Column(name = "observed_at", nullable = false)
     private Instant observedAt;
@@ -73,6 +73,13 @@ public class MetDataEntity {
     @Column(name = "air_pressure_hpa")
     private Double airPressureHpa;
 
-    @Column(name = "created_at", nullable = false, updatable = false, insertable = false)
+    @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
+
+    @PrePersist
+    void onCreate() {
+        if (createdAt == null) {
+            createdAt = Instant.now();
+        }
+    }
 }
