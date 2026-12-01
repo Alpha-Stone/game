@@ -63,3 +63,15 @@ If you create the tar yourself on a connected machine, use docker save -o kafka.
 Docker won't try to pull if the image already exists locally with the exact name and tag you reference, so use the name printed by docker load.
 
 If you tell me which image the tar contains (docker load output or tar -tf kafka.tar | head), I can give you the exact run command or a docker-compose file for it.
+
+
+
+consumer.subscribe(List.of("your-topic"), new ConsumerRebalanceListener() {
+public void onPartitionsAssigned(Collection<TopicPartition> parts) {
+System.out.println("Assigned: " + parts);
+consumer.seekToBeginning(parts); // force-read from start while debugging
+}
+public void onPartitionsRevoked(Collection<TopicPartition> parts) {
+System.out.println("Revoked: " + parts);
+}
+});
